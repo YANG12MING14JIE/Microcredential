@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺灣數位足跡與網路安全教材 (2000-2025)</title>
+    <!-- 載入  CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 設定字體為 Inter (或其相容字體) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f0f4f8; /* 淺藍灰色背景 */
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, #1d4ed8, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 遊戲專用 CSS */
+        #gameCanvas {
+            border: 2px solid #3b82f6;
+            background-color: #e0f2fe; /* 淺藍色背景，模擬網路空間 */
+            cursor: crosshair;
+            touch-action: none; /* 允許在移動裝置上點擊 */
+            width: 100%; /* 確保在小螢幕上響應 */
+            height: 400px;
+            max-width: 600px;
+            margin: 0 auto;
+            display: block;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <a href="index.html">← 返回作品集主頁</a>
+
+    <!-- 頂部導覽與教授介紹 -->
+    <header class="text-center mb-10 p-6 bg-white rounded-xl shadow-lg">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-gradient mb-2">數位足跡與網路安全 (2000-2025)</h1>
+        <p class="text-lg md:text-xl text-gray-700">頂尖國立大學教授專題教材</p>
+        <p class="mt-4 text-gray-500 max-w-3xl mx-auto">
+            理解數位足跡的演變是建立網路安全意識的基石。在臺灣特殊的網路環境與社會結構下，我們將分階段解析這段歷史。
+        </p>
+    </header>
+
+    <!-- 主要內容區塊 -->
+    <main id="content" class="space-y-12 max-w-6xl mx-auto">
+
+        <!-- 階段一: 網路萌芽與身份啟蒙 (2000-2010) -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl card-shadow transition duration-300 hover:shadow-xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4 flex items-center">
+                <span class="mr-3">🌐</span> 階段一：網路萌芽與身份啟蒙 (2000-2010)
+            </h2>
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    <strong>時代背景：</strong> 寬頻網路（ADSL）普及，臺灣的網路使用者開始大量湧入社群平台。早期以 BBS (如 PTT) 和 部落格 (如無名小站) 為主。
+                </p>
+                <p>
+                    <strong>數位足跡特點：</strong> 傾向於<strong class="text-blue-600">暱名與半暱名</strong>狀態。足跡多為文字討論、個人心情分享及照片牆。雖然暱名，但使用者習慣用固定 ID，身份連結性高。
+                </p>
+                <p>
+                    <strong>網路安全課題：</strong> 主要威脅是 木馬程式 和 網路釣魚（針對電子郵件或早期線上遊戲帳號）。臺灣用戶首次面臨 帳號密碼外洩 的風險。
+                </p>
+                <button onclick="toggleDetail('detail-2010')" class="mt-3 text-sm font-medium text-blue-600 hover:text-blue-800 transition duration-150">
+                    點擊查看教授深度解析
+                </button>
+                <p id="detail-2010" class="mt-3 text-sm italic text-gray-500 hidden bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <strong class="text-blue-700">教授解析：</strong> 這個階段的足跡雖然零散，但具有極強的歷史不可逆性。許多早期在 BBS 或部落格上的言論，即使平台關閉，仍可能被備份或截圖，成為日後「起底」的素材。
+                </p>
+            </div>
+        </section>
+
+        <!-- 階段二: 行動革命與數據爆炸 (2010-2020) -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl card-shadow transition duration-300 hover:shadow-xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-indigo-700 mb-4 flex items-center">
+                <span class="mr-3">📱</span> 階段二：行動革命與數據爆炸 (2010-2020)
+            </h2>
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    <strong>時代背景：</strong> 智慧型手機與 LINE, Facebook 等行動社群軟體普及。電子商務 (如蝦皮、PChome) 和行動支付快速發展。
+                </p>
+                <p>
+                    <strong>數位足跡特點：</strong> 足跡變得全面化且即時化。包含了 地理位置資訊、通訊記錄、真實人際網絡（實名制），以及大量的 交易數據。
+                </p>
+                <p>
+                    <strong>網路安全課題：</strong> 威脅從個體擴大到組織。個資外洩事件 頻傳，促使臺灣 <strong class="text-indigo-600">《個人資料保護法》(個資法)</strong> 修訂與加強。詐騙集團利用 LINE 進行「假親友」詐騙，或冒用電商客服名義進行 解除分期付款 詐騙。
+                </p>
+                <button onclick="toggleDetail('detail-2020')" class="mt-3 text-sm font-medium text-indigo-600 hover:text-indigo-800 transition duration-150">
+                    點擊查看教授深度解析
+                </button>
+                <p id="detail-2020" class="mt-3 text-sm italic text-gray-500 hidden bg-indigo-50 p-3 rounded-lg border border-indigo-200">
+                    <strong class="text-indigo-700">教授解析：</strong> 這個階段的重點是 數據整合。你的網路活動不再是單一的，而是被電商、社群、通訊軟體串聯。單次足跡的洩漏，可能導致身份、財務和社交關係的全面風險。
+                </p>
+            </div>
+        </section>
+
+        <!-- 階段三: AI 與國家級資安挑戰 (2020-2025) -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl card-shadow transition duration-300 hover:shadow-xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-teal-700 mb-4 flex items-center">
+                <span class="mr-3">🤖</span> 階段三：AI 與國家級資安挑戰 (2020-2025)
+            </h2>
+            <div class="space-y-4 text-gray-700">
+                <p>
+                    <strong>時代背景：</strong> COVID-19 疫情加速了數位轉型（在家工作、遠距教學），AI 技術 開始大規模應用，公部門數位服務 (如健保快易通) 深度整合。
+                </p>
+                <p>
+                    <strong>數位足跡特點：</strong> 新增 生物特徵數據 (如臉部辨識、指紋登入) 和 行為數據 (如滑鼠軌跡、鍵盤輸入頻率) 作為足跡的一部分。
+                </p>
+                <p>
+                    <strong>網路安全課題：</strong> 威脅提升至 國家級、組織化攻擊。出現 <strong class="text-teal-600">Deepfake 詐騙</strong> (AI 換臉電話/視訊) 和針對臺灣關鍵基礎設施的 勒索軟體攻擊。個人必須警惕惡意 App 竊取個資，並學會辨識 AI 生成的假資訊 (Fake News)。
+                </p>
+                <button onclick="toggleDetail('detail-2025')" class="mt-3 text-sm font-medium text-teal-600 hover:text-teal-800 transition duration-150">
+                    點擊查看教授深度解析
+                </button>
+                <p id="detail-2025" class="mt-3 text-sm italic text-gray-500 hidden bg-teal-50 p-3 rounded-lg border border-teal-200">
+                    <strong class="text-teal-700">教授解析：</strong> 在 AI 時代，最危險的足跡是你的  聲音與影像數據 。它們可能被用於訓練 Deepfake 模型，製造出足以混淆親友的詐騙內容。 多重身份驗證 (MFA)  已成為必備的安全措施。
+                </p>
+            </div>
+        </section>
+        
+        <!-- 互動小遊戲區塊 -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl card-shadow border-4 border-double border-blue-500">
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-700 mb-6 text-center">⚔️ 數位防線：足跡守衛戰 (小遊戲)</h2>
+            <div class="flex flex-col items-center">
+                <div class="text-center mb-4 text-lg font-medium text-gray-700">
+                    分數: <span id="gameScore" class="text-green-600 font-bold mr-4">0</span>
+                    核心完整度: <span id="gameLives" class="text-red-600 font-bold">5</span>
+                </div>
+                <canvas id="gameCanvas" width="600" height="400" class="rounded-lg shadow-xl"></canvas>
+                <div id="gameOverlay" class="absolute inset-0 flex items-center justify-center hidden">
+                    <div class="bg-black bg-opacity-70 p-8 rounded-xl text-white text-center">
+                        <h3 id="overlayMessage" class="text-3xl font-bold mb-4"></h3>
+                        <button id="restartButton" class="px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition duration-300">
+                            重新開始
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button id="startButton" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        開始遊戲
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 互動小測驗區塊 -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl card-shadow border-4 border-dashed border-red-400">
+            <h2 class="text-2xl md:text-3xl font-bold text-red-700 mb-6 text-center">🎓 教授的小測驗 (自我檢測)</h2>
+            <form id="quizForm" class="space-y-6">
+                <!-- 測驗問題將由 JavaScript 動態生成 -->
+            </form>
+            <div class="flex justify-center mt-8">
+                <button id="submitQuiz" onclick="checkQuiz()" class="px-8 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition duration-300 transform hover:scale-105 disabled:opacity-50" disabled>
+                    提交測驗
+                </button>
+            </div>
+            <div id="quizResult" class="mt-6 p-4 text-center text-lg font-bold rounded-lg hidden">
+                <!-- 測驗結果顯示區 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-12 text-center text-gray-500 text-sm">
+        <p>© 2025 國立大學數位安全課程教材</p>
+    </footer>
+
+    <script>
+        // ===================================
+        // 測驗邏輯
+        // ===================================
+        const quizData = [
+            {
+                question: "在臺灣 2010-2020 年間，最常見的詐騙類型之一，經常冒充電商客服要求用戶操作ATM或網銀的是哪種詐騙？",
+                options: ["Deepfake 影像詐騙", "假親友借錢詐騙", "解除分期付款詐騙", "國家級 DDoS 攻擊"],
+                answer: "解除分期付款詐騙"
+            },
+            {
+                question: "臺灣《個人資料保護法》的修訂與加強，主要是在哪個數位發展階段受到重大個資外洩事件的影響而受到重視？",
+                options: ["2000-2010 (網路萌芽期)", "2010-2020 (行動革命期)", "2020-2025 (AI 資安挑戰期)"],
+                answer: "2010-2020 (行動革命期)"
+            },
+            {
+                question: "進入 2020-2025 階段，除了傳統數據，哪一類型的數位足跡開始被高度利用於 AI 詐騙，並被視為高風險數據？",
+                options: ["BBS 上的暱名文章", "電子郵件的密碼", "個人的聲音與影像數據", "早期的線上遊戲 ID"],
+                answer: "個人的聲音與影像數據"
+            },
+            {
+                question: "下列哪一個選項最能代表 2000-2010 年代臺灣數位足跡的主要特性？",
+                options: ["實名制的全面綁定", "以地理位置資訊為主", "暱名與半暱名的文字討論", "全面使用生物特徵登入"],
+                answer: "暱名與半暱名的文字討論"
+            },
+            {
+                question: "在 2000-2010 年網路萌芽階段，臺灣網路使用者最常使用的社群平台類型是？",
+                options: ["Instagram 和 Tik Tok", "LINE 和 Facebook", "BBS (如 PTT) 和部落格", "LinkedIn"],
+                answer: "BBS (如 PTT) 和部落格"
+            },
+            {
+                question: "面對 2020-2025 年 AI 時代的Deepfake等高階威脅，個人用戶必備的最佳防範措施是？",
+                options: ["永遠不發布照片", "只使用 8 位數字密碼", "多重身份驗證 (MFA)", "只在凌晨上網"],
+                answer: "多重身份驗證 (MFA)"
+            },
+            {
+                question: "在 2010-2020 行動革命時期，哪些數據類型隨著智慧型手機普及而成為數位足跡的重點組成？",
+                options: ["電腦開機時間紀錄", "地理位置資訊與交易數據", "打字速度與鍵盤輸入頻率", "圖書館借閱記錄"],
+                answer: "地理位置資訊與交易數據"
+            },
+            {
+                question: "在 2000-2010 年代，對臺灣用戶造成帳號密碼外洩風險的主要威脅是？",
+                options: ["針對關鍵基礎設施的勒索軟體", "AI 生成的假新聞", "木馬程式和網路釣魚郵件", "實體郵件詐欺"],
+                answer: "木馬程式和網路釣魚郵件"
+            },
+            {
+                question: "2020-2025 年間，勒索軟體攻擊的目標傾向於哪個層面，造成了更廣泛的社會影響？",
+                options: ["個人電腦的遊戲存檔", "家庭網路的路由器", "針對臺灣關鍵基礎設施", "學生期末報告文件"],
+                answer: "針對臺灣關鍵基礎設施"
+            },
+            {
+                question: "2010-2020 階段的詐騙集團常利用 LINE 進行哪一類型的社交工程詐騙？",
+                options: ["販賣虛擬貨幣", "假親友借錢詐騙", "政府補助金申請", "線上問卷調查"],
+                answer: "假親友借錢詐騙"
+            }
+        ];
+
+        const quizForm = document.getElementById('quizForm');
+        const submitButton = document.getElementById('submitQuiz');
+        const quizResult = document.getElementById('quizResult');
+
+        function renderQuiz() {
+            quizData.forEach((item, index) => {
+                const qNum = index + 1;
+                let html = `
+                    <div class="quiz-question p-5 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-gray-800 mb-3">${qNum}. ${item.question}</p>
+                        <div class="space-y-2">
+                `;
+
+                item.options.forEach((option) => {
+                    const id = `q${qNum}o${option.replace(/\s/g, '_')}`;
+                    html += `
+                        <label for="${id}" class="flex items-center cursor-pointer p-2 rounded-md hover:bg-gray-100">
+                            <input type="radio" id="${id}" name="q${qNum}" value="${option}" class="text-red-600 focus:ring-red-500" onchange="checkCompletion()">
+                            <span class="ml-3 text-gray-600">${option}</span>
+                        </label>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+                quizForm.innerHTML += html;
+            });
+        }
+
+        function checkCompletion() {
+            let completed = true;
+            quizData.forEach((item, index) => {
+                const qName = `q${index + 1}`;
+                const checked = quizForm.querySelector(`input[name="${qName}"]:checked`);
+                if (!checked) {
+                    completed = false;
+                }
+            });
+            submitButton.disabled = !completed;
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            quizData.forEach((item, index) => {
+                const qNum = index + 1;
+                const qName = `q${qNum}`;
+                const selected = quizForm.querySelector(`input[name="${qName}"]:checked`);
+                const questionElement = quizForm.querySelector(`.quiz-question:nth-child(${qNum})`);
+
+                // 清除之前的結果樣式
+                questionElement.classList.remove('border-green-500', 'border-red-500', 'bg-red-100', 'bg-green-100');
+                
+                // 標示正確答案
+                const options = questionElement.querySelectorAll('label');
+                options.forEach(label => {
+                    label.style.backgroundColor = ''; // 清除背景色
+                    label.classList.remove('border-l-4', 'border-green-500'); // 清除邊框
+                    if (label.textContent.trim() === item.answer) {
+                        label.style.backgroundColor = '#d1fae5'; // 淺綠色標示正確答案
+                        label.classList.add('border-l-4', 'border-green-500');
+                    } 
+                });
+
+
+                if (selected) {
+                    if (selected.value === item.answer) {
+                        score++;
+                        questionElement.classList.add('border-green-500', 'bg-green-100');
+                    } else {
+                        questionElement.classList.add('border-red-500', 'bg-red-100');
+                        // 標示錯誤的選擇 (可選)
+                        selected.closest('label').style.backgroundColor = '#fee2e2'; // 淺紅色標示錯誤選擇
+                    }
+                }
+            });
+
+            const total = quizData.length;
+            const percentage = (score / total) * 100;
+            
+            let message = '';
+            let resultClass = '';
+            
+            if (percentage === 100) {
+                message = `恭喜你！獲得 ${score} / ${total} 分 (100%)。表現優異，對臺灣數位安全環境有深入理解！`;
+                resultClass = 'bg-green-100 text-green-700 border-green-500';
+            } else if (percentage >= 75) {
+                message = `表現不錯！獲得 ${score} / ${total} 分 (${percentage.toFixed(0)}%)。觀念穩固，但仍有進步空間。`;
+                resultClass = 'bg-yellow-100 text-yellow-700 border-yellow-500';
+            } else {
+                message = `請再接再厲！獲得 ${score} / ${total} 分 (${percentage.toFixed(0)}%)。建議重新閱讀教材，特別關注錯誤的題目。`;
+                resultClass = 'bg-red-100 text-red-700 border-red-500';
+            }
+
+            quizResult.textContent = message;
+            quizResult.className = `mt-6 p-4 text-center text-lg font-bold rounded-lg block border-2 ${resultClass}`;
+            submitButton.textContent = "已完成測驗，請重新作答";
+            submitButton.classList.remove('bg-red-600', 'hover:bg-red-700');
+            submitButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+        }
+
+        function toggleDetail(id) {
+            const element = document.getElementById(id);
+            const button = document.querySelector(`button[onclick="toggleDetail('${id}')"]`);
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                button.textContent = '點擊收回教授深度解析';
+            } else {
+                element.classList.add('hidden');
+                button.textContent = '點擊查看教授深度解析';
+            }
+        }
+
+
+        // ===================================
+        // 遊戲邏輯 (Data Shield Defender)
+        // ===================================
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const startButton = document.getElementById('startButton');
+        const gameScoreEl = document.getElementById('gameScore');
+        const gameLivesEl = document.getElementById('gameLives');
+        const gameSection = document.getElementById('game-section');
+
+        let isGameRunning = false;
+        let score = 0;
+        let lives = 5;
+        let threats = [];
+        let spawnRate = 1000; // 初始威脅生成間隔 (毫秒)
+        let lastSpawn = 0;
+        let gameLoopId;
+
+        // 威脅類型配置
+        const threatConfigs = [
+            // 2000-2010: 木馬/釣魚 (中速)
+            { type: 'Malware', speed: 1.5, size: 20, color: '#f87171', points: 10, label: '木馬/釣魚 🎣' }, 
+            // 2010-2020: 個資外洩 (較快)
+            { type: 'DataLeak', speed: 2.5, size: 25, color: '#f97316', points: 20, label: '個資外洩 📢' }, 
+            // 2020-2025: Deepfake/勒索軟體 (慢速但高價值/高風險)
+            { type: 'Deepfake', speed: 1.0, size: 30, color: '#a855f7', points: 30, label: 'Deepfake 🤖' } 
+        ];
+
+        // 威脅物件建構函式
+        function Threat(config) {
+            this.config = config;
+            this.x = Math.random() * (canvas.width - config.size);
+            this.y = 0;
+            this.radius = config.size / 2;
+        }
+
+        Threat.prototype.draw = function() {
+            ctx.fillStyle = this.config.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // 優化: 提升文字清晰度 - 使用黑色文字
+            ctx.fillStyle = '#000'; // 改為黑色，與淺色背景形成高對比
+            ctx.font = 'bold 12px Inter'; // 增大字體並加粗
+            ctx.textAlign = 'center';
+            
+            // 優化: 添加白色文字陰影以增加對比度，確保在深色圓球上可讀 (模擬白色邊框)
+            ctx.shadowColor = 'rgba(255, 255, 255, 1)'; // 白色陰影
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            
+            ctx.fillText(this.config.label, this.x, this.y + 4);
+            
+            // 清除陰影，以免影響其他繪圖
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+        };
+
+        Threat.prototype.update = function() {
+            this.y += this.config.speed;
+        };
+
+        // 初始化遊戲狀態
+        function initializeGame() {
+            score = 0;
+            lives = 5;
+            threats = [];
+            spawnRate = 1000;
+            lastSpawn = 0;
+            isGameRunning = false;
+            gameScoreEl.textContent = score;
+            gameLivesEl.textContent = lives;
+            
+            // 調整 Canvas 尺寸以適應響應式設計
+            const parentWidth = canvas.parentNode.clientWidth;
+            canvas.width = Math.min(600, parentWidth);
+            canvas.height = 400;
+
+            drawGame(); // 繪製初始畫面
+        }
+
+        // 繪製遊戲元素
+        function drawGame() {
+            // 清空畫布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 繪製數據核心 (Data Core - 綠色底部防線)
+            ctx.fillStyle = '#10b981'; // 綠色
+            ctx.fillRect(0, canvas.height - 30, canvas.width, 30);
+            ctx.fillStyle = 'white';
+            ctx.font = '14px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('個人資料核心 (Data Core)', canvas.width / 2, canvas.height - 10);
+            
+            // 繪製所有威脅
+            threats.forEach(threat => threat.draw());
+
+            // 繪製遊戲結束/開始訊息 (如果不在運行中)
+            if (!isGameRunning) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = 'white';
+                ctx.font = '30px Inter';
+                ctx.textAlign = 'center';
+                if (lives <= 0) {
+                    ctx.fillText('遊戲結束! (得分: ' + score + ')', canvas.width / 2, canvas.height / 2 - 20);
+                } else {
+                    ctx.fillText('點擊開始遊戲', canvas.width / 2, canvas.height / 2 - 20);
+                    ctx.font = '16px Inter';
+                    ctx.fillText('點擊來消除惡意程式，保護資料核心！', canvas.width / 2, canvas.height / 2 + 10);
+                }
+            }
+        }
+
+        // 遊戲迴圈
+        function gameLoop(timestamp) {
+            if (!isGameRunning) {
+                // 如果遊戲已結束，清除迴圈
+                cancelAnimationFrame(gameLoopId);
+                return;
+            }
+
+            // 威脅生成邏輯
+            if (timestamp - lastSpawn > spawnRate) {
+                // 隨機選擇威脅類型
+                const configIndex = Math.floor(Math.random() * threatConfigs.length);
+                threats.push(new Threat(threatConfigs[configIndex]));
+                
+                // 隨著得分提高，加速生成 (提高難度)
+                if (spawnRate > 300) {
+                    spawnRate -= 10;
+                }
+                lastSpawn = timestamp;
+            }
+
+            // 更新威脅位置
+            threats.forEach((threat, index) => {
+                threat.update();
+
+                // 檢查是否擊中數據核心
+                if (threat.y + threat.radius >= canvas.height - 30) {
+                    lives--;
+                    threats.splice(index, 1);
+                    gameLivesEl.textContent = lives;
+
+                    // 檢查遊戲是否結束
+                    if (lives <= 0) {
+                        gameOver();
+                    }
+                }
+            });
+
+            drawGame();
+            gameLoopId = requestAnimationFrame(gameLoop);
+        }
+
+        // 輔助函數：顯示扣分訊息 (簡易視覺回饋)
+        function showPenaltyMessage(x, y, penalty) {
+            ctx.fillStyle = 'red';
+            ctx.font = 'bold 24px Inter'; // 放大扣分文字
+            ctx.textAlign = 'center';
+            
+            // 優化: 添加白色陰影 (確保在淺色背景上可讀)
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.8)'; 
+            ctx.shadowBlur = 5;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            
+            ctx.fillText(`-${penalty} 分!`, x, y);
+
+            ctx.shadowColor = 'transparent'; 
+            ctx.shadowBlur = 0;
+        }
+
+        // 點擊事件處理
+        function handleClick(event) {
+            if (!isGameRunning) return;
+
+            let rect = canvas.getBoundingClientRect();
+            let x = event.clientX - rect.left;
+            let y = event.clientY - rect.top;
+            let hitDetected = false; // 旗標，用於分數扣除邏輯
+
+            // 處理響應式縮放
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            x *= scaleX;
+            y *= scaleY;
+
+            for (let i = threats.length - 1; i >= 0; i--) {
+                const threat = threats[i];
+                // 優化: 增加 5 像素的點擊緩衝區 (提升靈敏度)
+                const hitBuffer = 5; 
+                const distance = Math.sqrt(Math.pow(x - threat.x, 2) + Math.pow(y - threat.y, 2));
+
+                if (distance < threat.radius + hitBuffer) { // 使用加大的偵測半徑
+                    // 消除威脅，加分
+                    score += threat.config.points;
+                    threats.splice(i, 1);
+                    gameScoreEl.textContent = score;
+                    hitDetected = true; // 偵測到擊中
+                    
+                    // 在威脅被擊中的位置短暫顯示分數
+                    showHitMessage(x, y, threat.config.points);
+                    
+                    break; 
+                }
+            }
+            
+            // 優化: 點擊空地的分數扣除邏輯
+            if (!hitDetected) {
+                const penalty = 5; // 定義扣分值
+                score = Math.max(0, score - penalty); // 分數不能低於 0
+                gameScoreEl.textContent = score;
+                // 顯示扣分訊息
+                showPenaltyMessage(x, y, penalty);
+            }
+        }
+        
+        // 輔助函數：顯示擊中加分訊息 (新增)
+        function showHitMessage(x, y, points) {
+            const message = `+${points} 分!`;
+            ctx.fillStyle = '#059669'; // 綠色
+            ctx.font = 'bold 24px Inter'; 
+            ctx.textAlign = 'center';
+            
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.8)'; 
+            ctx.shadowBlur = 5;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+
+            // 為了不讓訊息被下一幀清除，我們只繪製一次。
+            // 由於這是單幀繪製，它會在下一次 gameLoop 呼叫時被清除。
+            ctx.fillText(message, x, y);
+            
+            ctx.shadowColor = 'transparent'; 
+            ctx.shadowBlur = 0;
+        }
+
+
+        // 遊戲開始
+        function startGame() {
+            if (!isGameRunning) {
+                initializeGame();
+                isGameRunning = true;
+                startButton.textContent = "遊戲中 (點擊畫面消除威脅)";
+                startButton.disabled = true;
+                startButton.classList.remove('bg-blue-600', 'hover:bg-blue-700', 'bg-green-600');
+                startButton.classList.add('bg-gray-500');
+                gameLoopId = requestAnimationFrame(gameLoop);
+            }
+        }
+
+        // 遊戲結束
+        function gameOver() {
+            isGameRunning = false;
+            cancelAnimationFrame(gameLoopId);
+            startButton.textContent = `遊戲結束! 最終得分: ${score}`;
+            startButton.disabled = false;
+            startButton.classList.remove('bg-gray-500', 'bg-blue-600');
+            startButton.classList.add('bg-green-600', 'hover:bg-green-700');
+            drawGame(); // 重新繪製最終畫面和訊息
+        }
+        
+        // 綁定事件監聽器
+        startButton.addEventListener('click', startGame);
+        canvas.addEventListener('click', handleClick);
+        window.addEventListener('resize', initializeGame); // 響應式調整
+
+        // 網頁載入完成後執行
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            checkCompletion();
+            initializeGame(); // 初始遊戲設定
+        });
+    </script>
+</body>
+</html>
